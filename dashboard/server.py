@@ -348,7 +348,7 @@ def _findings() -> List[dict]:
 # --------------------------------------------------------------------------- #
 # App
 # --------------------------------------------------------------------------- #
-app = FastAPI(title="AI-Hunting Dashboard", docs_url=None, redoc_url=None)
+app = FastAPI(title="TapToHunt Dashboard", docs_url=None, redoc_url=None)
 
 
 @app.get("/api/overview")
@@ -509,9 +509,9 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=int(os.environ.get("DASH_PORT", "9000")))
     args = parser.parse_args()
-    print(f"[dashboard] workspace = {ROOT}")
-    print(f"[dashboard] opencode  = {OPENCODE}")
-    print(f"[dashboard] listening = http://{args.host}:{args.port}")
+    print(f"[TapToHunt] workspace = {ROOT}")
+    print(f"[TapToHunt] opencode  = {OPENCODE}")
+    print(f"[TapToHunt] listening = http://{args.host}:{args.port}")
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
 
 

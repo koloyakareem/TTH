@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Keep the hunt dashboard alive. Restarts the server if it exits.
+# Keep the TapToHunt dashboard alive. Restarts the server if it exits.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 PORT="${DASH_PORT:-9000}"

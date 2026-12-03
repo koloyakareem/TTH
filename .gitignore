@@ -11,3 +11,4 @@ wordlist/
 logs/
 learning_engine/memory/learning.db
 .DS_Store
+.github/
