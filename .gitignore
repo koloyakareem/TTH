@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+venv/
+.env
+node_modules/
+auth.json
+opencode.json
+*.log
+testing/
+wordlist/
+logs/
+learning_engine/memory/learning.db
+.DS_Store

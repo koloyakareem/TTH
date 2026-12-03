@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "description": "Mandatory write-up sources for every /update run. Each run must cover every required source; feeds may hold one or more URLs. If a required source has no feed configured, the agent must perform web discovery for that source and record the outcome (never fabricate URLs, never silently skip).",
+  "sources": [
+    {"name": "github", "kind": "blog-feed", "required": true, "feeds": ["https://securitylab.github.com/feed.xml"]},
+    {"name": "hackerone", "kind": "hacktivity-rss", "required": true, "feeds": ["https://rss.ricterz.me/hacktivity"]},
+    {"name": "medium", "kind": "tag-feed", "required": true, "feeds": ["https://medium.com/feed/tag/bug-bounty"]},
+    {"name": "yeswehack", "kind": "blog-feed", "required": true, "feeds": ["https://www.yeswehack.com/feed"]},
+    {"name": "bugboard", "kind": "web", "required": true, "feeds": [], "homepage": "https://bugboard.rsecloud.com/", "note": "origin intermittently returns HTTP 522; cover via web discovery when reachable"},
+    {"name": "projectzero", "kind": "atom", "required": true, "feeds": ["https://projectzero.google/feed.xml"]},
+    {"name": "vickieli", "kind": "atom", "required": true, "feeds": ["https://vickieli.dev/feed.xml"]},
+    {"name": "nahamsec", "kind": "rss", "required": true, "feeds": ["https://www.nahamsec.com/posts?format=rss"]},
+    {"name": "cobalt", "kind": "rss", "required": true, "feeds": ["https://www.cobalt.io/blog/rss.xml"]},
+    {"name": "cloudflare", "kind": "tag-feed", "required": true, "feeds": ["https://blog.cloudflare.com/tag/security/rss"]}
+  ]
+}
