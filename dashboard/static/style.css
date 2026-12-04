@@ -90,12 +90,12 @@ button:hover { border-color: #33465c; background: #1a2733; }
 button:disabled { opacity: .45; cursor: not-allowed; }
 
 button.primary {
-  background: linear-gradient(135deg, var(--accent), #1fbf95);
+  background: linear-gradient(135deg, #ff5d6c, #e02b3b);
   color: #04140f;
   border: none;
   letter-spacing: 1px;
   padding: 9px 20px;
-  box-shadow: 0 0 20px rgba(56,225,176,.22);
+  box-shadow: 0 0 20px rgba(255,93,108,.22);
 }
 button.primary:hover { filter: brightness(1.08); }
 button.ghost { background: transparent; padding: 6px 10px; font-size: 11px; color: var(--muted); }
@@ -291,3 +291,13 @@ button.ghost.danger { color: var(--danger); }
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-thumb { background: #263645; border-radius: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* Custom Red Style for the main TapToHunt Header Button */
+button#huntBtn.primary {
+  background: linear-gradient(135deg, #ff5d6c, #e02b3b) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(255, 93, 108, 0.25) !important;
+}
+button#huntBtn.primary:hover {
+  filter: brightness(1.1);
+}
