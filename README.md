@@ -9,7 +9,7 @@ TapToHunt is an advanced, AI-driven reconnaissance and vulnerability hunting fra
 
 ---
 
-## ✨ Features
+## ✨ Features 
 
 - **🤖 Autonomous AI Agent:** Uses OpenCode to read playbooks, run terminal tools, and verify findings.
 - **🕸️ Live Web Dashboard:** A sleek, dark-mode UI to launch hunts, view live console logs, and browse findings.
@@ -84,3 +84,4 @@ Start the server. It will automatically open in your default web browser.
 ## ⚠️ Legal Disclaimer
 
 This tool is for educational purposes and authorized bug bounty hunting only. Do not use TapToHunt against targets you do not have explicit permission to test. The creators are not responsible for any misuse or damage caused by this tool.
+
