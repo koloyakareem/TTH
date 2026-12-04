@@ -587,8 +587,8 @@
     }
   },
   "commands": {
-    "hunt": {
-      "file": ".opencode/commands/hunt.md",
+    "TapToHunt": {
+      "file": ".opencode/commands/TapToHunt.md",
       "description": "Full hunt: recon -> skills -> verify -> ingest",
       "routes": [
         "start",
@@ -597,8 +597,8 @@
         "quick-win"
       ]
     },
-    "scan": {
-      "file": ".opencode/commands/scan.md",
+    "TapToScan": {
+      "file": ".opencode/commands/TapToScan.md",
       "description": "Targeted scan of one endpoint/host",
       "routes": [
         "web",
@@ -606,40 +606,40 @@
         "injection"
       ]
     },
-    "recon": {
-      "file": ".opencode/commands/recon.md",
+    "TapToRecon": {
+      "file": ".opencode/commands/TapToRecon.md",
       "description": "Recon pass on target",
       "routes": [
         "recon"
       ]
     },
-    "dorking": {
-      "file": ".opencode/commands/dorking.md",
+    "TapToDorking": {
+      "file": ".opencode/commands/TapToDorking.md",
       "description": "OSINT/dorking pass",
       "routes": [
         "recon"
       ]
     },
-    "understand": {
-      "file": ".opencode/commands/understand.md",
+    "TapToUnderstand": {
+      "file": ".opencode/commands/TapToUnderstand.md",
       "description": "Map app behavior and attack surface",
       "routes": [
         "web",
         "api"
       ]
     },
-    "update": {
-      "file": ".opencode/commands/update.md",
+    "TapToUpdate": {
+      "file": ".opencode/commands/TapToUpdate.md",
       "description": "Regenerate briefing, registry sync, distill lessons",
       "routes": []
     },
-    "report": {
-      "file": ".opencode/commands/report.md",
+    "TapToReport": {
+      "file": ".opencode/commands/TapToReport.md",
       "description": "Draft and queue writeup",
       "routes": []
     },
-    "mindmap": {
-      "file": ".opencode/commands/mindmap.md",
+    "TapToMindmap": {
+      "file": ".opencode/commands/TapToMindmap.md",
       "description": "Visualize target assets and findings",
       "routes": []
     }

@@ -70,7 +70,7 @@ engine = LearningEngine()
    - Read matching processed write-ups only after the lesson pass, before
      deciding reportability or final severity.
 
-3.75. **During /update — Learn From Reports:**
+3.75. **During /TapToUpdate — Learn From Reports:**
    - Convert collected reports into `memory/report-lessons.md` plus
      methodology, patterns, and target checklists; learn reusable hunting
      judgment, not merely accumulate searchable documents.

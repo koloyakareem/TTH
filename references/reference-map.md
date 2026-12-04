@@ -30,7 +30,7 @@
 | `skills/master-bugbounty-rules.md` | foundation rules | manifest, every session boot | `AGENTS.md`, `PRIORITIZATION.md` |
 | `skills/learning-engine-integration.md` | learning hooks | manifest, every session boot | `learning_engine/`, `memory/*` |
 | `memory/*` | lessons/patterns/methodology/FP DB/ledger/targets | AGENTS.md, commands, engine | `writeups/*`, `testing/*` |
-| `writeups/*` | corpus (raw/processed/index) | /update pipeline, learn step | `memory/*`, `agent-briefing.md` |
+| `writeups/*` | corpus (raw/processed/index) | /TapToUpdate pipeline, learn step | `memory/*`, `agent-briefing.md` |
 | `.opencode/commands/*.md` | command contracts | registry `commands`, users | `AGENTS.md`, `PRIORITIZATION.md`, `scripts/*`, `runtime/*` |
 | `learning_engine/` | 5 hooks + SQLite | learning-engine-integration skill, learn step | `learning_engine/scoring/signals.json`, `learning_engine/memory/learning.db` |
 | `runtime/AGENT_SKILL_ACTIVATION.md` | per-agent skill activation | MASTER_CONFIG, ORCHESTRATION | `runtime/registry.json` |

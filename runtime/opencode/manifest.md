@@ -45,7 +45,7 @@
 | Learning engine skill | `.agents/skills/learning-engine-integration/SKILL.md` | Load SECOND |
 | Session briefing | `agent-briefing.md` | Read first, every session |
 | Memory base | `memory/` (`methodology.md`, `patterns.md`, `report-lessons.md`, `targets/`) | Learned knowledge |
-| Evidence repository | `writeups/` (`index.md`, `processed/`, `raw/` via /update) | Corpus |
+| Evidence repository | `writeups/` (`index.md`, `processed/`, `raw/` via /TapToUpdate) | Corpus |
 | Skill library | `skills/` + `.agents/skills/` | One file per skill, loaded on demand, never duplicated locally |
 | Learning engine | `learning_engine/` | Python module, 5 hooks |
 | Multi-agent config | `ORCHESTRATION.md` + `agents/` directory (5 briefing files) | Orchestration |
@@ -193,7 +193,7 @@ Every hunt follows this orchestrated dispatch sequence:
 | Web3 | no dedicated skill in registry |
 | Workflow/Chain | business-logic, race-condition, open-redirect, csrf, file-upload |
 | Foundation | master-bugbounty-rules, learning-engine-integration (boot layer, outside the 20-skill registry budget) |
-| Reporting | no registry skill — `report.md` command + §9 standards govern |
+| Reporting | no registry skill — `TapToReport.md` command + §9 standards govern |
 
 ## 8. Memory & Learning Model
 

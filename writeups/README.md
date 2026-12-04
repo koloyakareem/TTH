@@ -9,11 +9,11 @@ Raw capture, processed reports, metadata, and external feeds.
 | `processed/` | final writeups (one per finding: `<slug>.md`) |
 | `metadata/` | machine-readable finding records (`<finding-id>.json`) |
 | `feeds/` | external feeds pulled by `scripts/fetch.sh` |
-| `sources.json` | **mandatory source registry** — every `/update` run must cover every `"required": true` source |
+| `sources.json` | **mandatory source registry** — every `/TapToUpdate` run must cover every `"required": true` source |
 
 ## Mandatory sources (`sources.json`)
 
-Every `/update` run MUST cover every required source. Minimum set:
+Every `/TapToUpdate` run MUST cover every required source. Minimum set:
 `github`, `hackerone`, `medium`, `yeswehack`, `bugboard`, `projectzero`,
 `vickieli`, `nahamsec`, `cobalt`, `cloudflare`.
 

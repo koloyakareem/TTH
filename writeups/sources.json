@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "description": "Mandatory write-up sources for every /update run. Each run must cover every required source; feeds may hold one or more URLs. If a required source has no feed configured, the agent must perform web discovery for that source and record the outcome (never fabricate URLs, never silently skip).",
+  "description": "Mandatory write-up sources for every /TapToUpdate run. Each run must cover every required source; feeds may hold one or more URLs. If a required source has no feed configured, the agent must perform web discovery for that source and record the outcome (never fabricate URLs, never silently skip).",
   "sources": [
     {"name": "github", "kind": "blog-feed", "required": true, "feeds": ["https://securitylab.github.com/feed.xml"]},
     {"name": "hackerone", "kind": "hacktivity-rss", "required": true, "feeds": ["https://rss.ricterz.me/hacktivity"]},

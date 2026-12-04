@@ -43,14 +43,14 @@ ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07|\x1b[()][A-Za-z
 
 ACTION_DEFS = [
     # id, label, blurb, group, tone, target_required
-    ("recon", "Recon", "Scope-safe discovery", "Discovery", "cyan", True),
-    ("dorking", "Dorking", "Passive OSINT / search", "Discovery", "blue", True),
-    ("understand", "Understand", "Map app, no payloads", "Discovery", "indigo", True),
-    ("hunt", "Exploit / Hunt", "Autonomous exploit loop", "Attack", "red", True),
-    ("scan", "Scan Triage", "Exploit-first triage", "Attack", "orange", True),
-    ("report", "Report", "Build from confirmed only", "Output", "green", False),
-    ("mindmap", "Mindmap", "Graph assets & findings", "Output", "teal", False),
-    ("update", "Intel Update", "Fetch, index, learn", "System", "purple", False),
+    ("TapToRecon", "Recon", "Scope-safe discovery", "Discovery", "cyan", True),
+    ("TapToDorking", "Dorking", "Passive OSINT / search", "Discovery", "blue", True),
+    ("TapToUnderstand", "Understand", "Map app, no payloads", "Discovery", "indigo", True),
+    ("TapToHunt", "Exploit / Hunt", "Autonomous exploit loop", "Attack", "red", True),
+    ("TapToScan", "Scan Triage", "Exploit-first triage", "Attack", "orange", True),
+    ("TapToReport", "Report", "Build from confirmed only", "Output", "green", False),
+    ("TapToMindmap", "Mindmap", "Graph assets & findings", "Output", "teal", False),
+    ("TapToUpdate", "Intel Update", "Fetch, index, learn", "System", "purple", False),
 ]
 
 

@@ -456,9 +456,9 @@ function bindTabs() {
 }
 
 function bindControls() {
-  $("#huntBtn").addEventListener("click", () => startJob("hunt"));
+  $("#huntBtn").addEventListener("click", () => startJob("TapToHunt"));
   $("#targetInput").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") startJob("hunt");
+    if (e.key === "Enter") startJob("TapToHunt");
   });
   $("#stopBtn").addEventListener("click", async () => {
     if (!state.selectedJob) return;

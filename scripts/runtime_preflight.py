@@ -79,7 +79,8 @@ REQUIRED_DIRS = [
 ]
 
 COMMANDS = [
-    "hunt", "scan", "recon", "dorking", "understand", "update", "report", "mindmap",
+    "TapToHunt", "TapToScan", "TapToRecon", "TapToDorking", "TapToUnderstand",
+    "TapToUpdate", "TapToReport", "TapToMindmap",
 ]
 
 
@@ -133,7 +134,7 @@ def bootstrap(quiet: bool = False) -> Path:
         "next": [
             "read agent-briefing.md",
             "resolve scenarios: python scripts/skill_registry.py resolve <scenario>",
-            "start hunts via .opencode/commands/hunt.md",
+            "start hunts via .opencode/commands/TapToHunt.md",
         ],
     }
     dst = ROOT / "logs" / "sessions" / f"{stamp}.json"

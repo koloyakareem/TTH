@@ -179,11 +179,11 @@
   pattern, find FP traps, maximize defensible impact.
 - Triage feedback: ingest accepted / duplicate / FP outcomes into learning
   engine hooks and notes.
-- `/update` pipeline: fetch sources → `writeups/raw/` → process →
+- `/TapToUpdate` pipeline: fetch sources → `writeups/raw/` → process →
   `writeups/processed/` → rebuild `writeups/index.md` → extract lessons into
   `memory/` → rebuild `agent-briefing.md`. New write-ups found during hunts go
   to `writeups/raw/` first.
-- **Mandatory source coverage:** every `/update` run MUST cover every
+- **Mandatory source coverage:** every `/TapToUpdate` run MUST cover every
   `"required": true` source in `writeups/sources.json` — at minimum `github`,
   `hackerone`, `medium`, `yeswehack`, `bugboard`, `projectzero`, `vickieli`,
   `nahamsec`, `cobalt`, `cloudflare`. Fetch configured feeds into

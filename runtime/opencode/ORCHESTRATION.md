@@ -17,7 +17,7 @@ consistent with `AGENTS.md`, `PRIORITIZATION.md`, `agent-briefing.md`, and
 
 ## 2. Architecture & Hunt Coverage Contract
 
-- Every `/hunt` must cover all registered agent stages: recon-agent,
+- Every `/TapToHunt` must cover all registered agent stages: recon-agent,
   dorking-agent, js-agent, fuzzing-agent, understand-agent — all five dispatch
   at hunt_start (fire-and-forget), capped at 3 concurrent.
 - An agent may be deferred ONLY when its trigger cannot occur; record the

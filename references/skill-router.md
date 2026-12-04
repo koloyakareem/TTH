@@ -136,7 +136,7 @@
 | response analysis | any test result | none in registry | — | response-diff: `references/VERIFICATION_CHECKLIST.md` |
 | FP filtering | any lead | none in registry | — | `memory/FALSE_POSITIVE_DB.md` + AGENTS.md FP gate |
 | severity | any confirmed | none in registry | — | `PRIORITIZATION.md` P1-P4 |
-| summary/report | session end / user request | none in registry | — | `.opencode/commands/report.md`; report only when asked |
+| summary/report | session end / user request | none in registry | — | `.opencode/commands/TapToReport.md`; report only when asked |
 
 > Rule: for any surface not listed, run the resolver — fuzzy matching covers
 > the long tail. No payload before the skill gate passes.

@@ -38,7 +38,7 @@
       each test class
 - [ ] `writeups/index.md` is retrieval only — never a lesson source
 - [ ] raw → processed → index → learn flow via `scripts/update_steps.py`
-- [ ] `/update` rebuilds `agent-briefing.md` (date, knowledge count, biases)
+- [ ] `/TapToUpdate` rebuilds `agent-briefing.md` (date, knowledge count, biases)
 - [ ] learning-engine hooks called every hunt
       (`before_recon`, `during_testing`, `after_finding`, `before_summary`,
       `after_triage`)
