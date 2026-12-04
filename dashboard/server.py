@@ -278,7 +278,7 @@ def _overview() -> dict:
         ledger_tail = "\n".join(lines[-40:])
 
     return {
-        "workspace": ROOT.name,
+        "workspace": "AI-HuntingAgent",
         "opencode": OPENCODE,
         "actions": list(ACTIONS.values()),
         "targets": targets,
