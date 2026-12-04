@@ -76,7 +76,9 @@ Start the server. It will automatically open in your default web browser.
 5.  **Stop a Job:** Click the **STOP** button next to the Live Console to kill a running task.
 
 
-📂 Project Structure
+---
+
+## 📂 Project Structure
 
 <p align="center">
   <img src="assets/structure.png" width="100%" alt="TapToHunt Dashboard">
