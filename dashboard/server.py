@@ -22,6 +22,7 @@ import time
 import uuid
 from pathlib import Path
 from typing import Dict, List, Optional
+from urllib.parse import urlparse
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Query
@@ -165,6 +166,8 @@ def _start_job(req: StartJob) -> Job:
     if action not in ACTIONS:
         raise HTTPException(status_code=400, detail=f"unknown action: {action}")
     target = (req.target or "").strip()
+    if target.startswith(("http://", "https://")):
+        target = urlparse(target).hostname or target
     if ACTIONS[action]["target_required"] and not target:
         raise HTTPException(status_code=400, detail="target required for this action")
 
