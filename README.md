@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/dashboard-preview.png" width="100%" alt="TapToHunt Dashboard">
+  <img src="assets/dashboard-previeww.png" width="100%" alt="TapToHunt Dashboard">
 </p>
 
 Caught in Action
@@ -83,3 +83,4 @@ Start the server. It will automatically open in your default web browser.
 <p align="center">
   <img src="assets/structure.png" width="100%" alt="TapToHunt Dashboard">
 </p>
+
