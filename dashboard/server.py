@@ -42,35 +42,29 @@ ALLOWED_ROOTS = ["testing", "memory", "logs", "writeups", "skills", "references"
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07|\x1b[()][A-Za-z0-9]")
 
 ACTION_DEFS = [
-    # id, label, blurb, group, tone, target_required
-    ("TapToRecon", "Recon", "Scope-safe discovery", "Discovery", "cyan", True),
-    ("TapToDorking", "Dorking", "Passive OSINT / search", "Discovery", "blue", True),
-    ("TapToUnderstand", "Understand", "Map app, no payloads", "Discovery", "indigo", True),
-    ("TapToHunt", "Exploit / Hunt", "Autonomous exploit loop", "Attack", "red", True),
-    ("TapToScan", "Scan Triage", "Exploit-first triage", "Attack", "orange", True),
-    ("TapToReport", "Report", "Build from confirmed only", "Output", "green", False),
-    ("TapToMindmap", "Mindmap", "Graph assets & findings", "Output", "teal", False),
-    ("TapToUpdate", "Intel Update", "Fetch, index, learn", "System", "purple", False),
+    ("recon", "TapToRecon", "Scope-safe discovery", "Discovery", "cyan", True),
+    ("dorking", "TapToDork", "Passive OSINT / search", "Discovery", "blue", True),
+    ("understand", "TapToUnderstand", "Map app, no payloads", "Discovery", "indigo", True),
+    ("hunt", "TapToHunt", "Autonomous exploit loop", "Attack", "red", True),
+    ("scan", "TapToScan", "Exploit-first triage", "Attack", "orange", True),
+    ("report", "TapToReport", "Build from confirmed only", "Output", "green", False),
+    ("mindmap", "TapToMap", "Graph assets & findings", "Output", "teal", False),
+    ("update", "TapToUpdate", "Fetch, index, learn", "System", "purple", False),
 ]
 
 
 def _load_actions() -> List[dict]:
     out = []
     for action_id, label, blurb, group, tone, needs_target in ACTION_DEFS:
-        cmd_file = COMMANDS_DIR / f"{action_id}.md"
-        if not cmd_file.exists():
-            continue
-        out.append(
-            {
-                "id": action_id,
-                "label": label,
-                "blurb": blurb,
-                "group": group,
-                "tone": tone,
-                "target_required": needs_target,
-                "command": f"/{action_id}",
-            }
-        )
+        out.append({
+            "id": action_id,
+            "label": label,
+            "blurb": blurb,
+            "group": group,
+            "tone": tone,
+            "target_required": needs_target,
+            "command": f"/{action_id}",
+        })
     return out
 
 
