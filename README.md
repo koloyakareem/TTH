@@ -2,6 +2,10 @@
   <img src="assets/dashboard-preview.png" width="100%" alt="TapToHunt Dashboard">
 </p>
 
+<p align="center">
+  <img src="assets/dashboard-preview2.png" width="100%" alt="TapToHunt Dashboard">
+</p>
+
 # 🎯 TapToHunt (TTH)
 **An Autonomous AI Bug Bounty Hunter & Live Web Dashboard**
 
@@ -110,3 +114,7 @@ TTH/
 ├── opencode.json                    # OpenCode MCP configuration (Burp, Chrome)
 ├── prioritization.md                # P1-P4 Vulnerability ranking framework
 └── README.md                        # Project documentation
+
+<p align="center">
+  <img src="assets/structure.png" width="100%" alt="TapToHunt Dashboard">
+</p>
