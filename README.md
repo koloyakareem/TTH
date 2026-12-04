@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/dashboard-preview.png" width="100%" alt="TapToHunt Dashboard">
+</p>
+
 # 🎯 TapToHunt (TTH)
 **An Autonomous AI Bug Bounty Hunter & Live Web Dashboard**
 
