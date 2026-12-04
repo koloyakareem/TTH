@@ -2,6 +2,8 @@
   <img src="assets/dashboard-preview.png" width="100%" alt="TapToHunt Dashboard">
 </p>
 
+Caught in Action
+
 <p align="center">
   <img src="assets/dashboard-preview2.png" width="100%" alt="TapToHunt Dashboard">
 </p>
