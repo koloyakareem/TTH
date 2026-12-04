@@ -13,4 +13,14 @@ Instead, follow this protocol:
 3. **Use Provided Credentials:** Once the human provides the credentials, use them to authenticate and save the session token/cookie for testing.
 
 ## 3. Training Labs Exception
-If the target is a known training lab (like DVWA, PortSwigger, or a local IP), you may use the standard default credentials (e.g., `admin:password`) without asking, as long as it is explicitly a local lab environment.
+If the target is a known training lab (like DVWA, PortSwigger, or a local IP), you may use the standard default credentials without asking, as long as it is explicitly a lab environment.
+
+- **PortSwigger Web Security Academy** (`*.web-security-academy.net`): log in at
+  `https://<lab-host>/login` with the lab's documented account, usually
+  `wiener:peter`. This is NOT a real target: do **not** stop to ask, do not
+  skip the lab, and do not wait for credentials. Proceed autonomously through
+  login, session capture, and testing.
+- **DVWA / local training apps**: use their standard defaults (e.g.
+  `admin:password`).
+- Only apply the "Stop and Ask" protocol in Section 2 to real, non-lab targets
+  where credentials are genuinely unknown.
