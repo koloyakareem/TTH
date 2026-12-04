@@ -42,14 +42,14 @@ ALLOWED_ROOTS = ["testing", "memory", "logs", "writeups", "skills", "references"
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07|\x1b[()][A-Za-z0-9]")
 
 ACTION_DEFS = [
-    ("recon", "TapToRecon", "Scope-safe discovery", "Discovery", "cyan", True),
-    ("dorking", "TapToDork", "Passive OSINT / search", "Discovery", "blue", True),
-    ("understand", "TapToUnderstand", "Map app, no payloads", "Discovery", "indigo", True),
-    ("hunt", "TapToHunt", "Autonomous exploit loop", "Attack", "red", True),
-    ("scan", "TapToScan", "Exploit-first triage", "Attack", "orange", True),
-    ("report", "TapToReport", "Build from confirmed only", "Output", "green", False),
-    ("mindmap", "TapToMap", "Graph assets & findings", "Output", "teal", False),
-    ("update", "TapToUpdate", "Fetch, index, learn", "System", "purple", False),
+    ("TapToRecon", "TapToRecon", "Scope-safe discovery", "Discovery", "cyan", True),
+    ("TapToDork", "TapToDork", "Passive OSINT / search", "Discovery", "blue", True),
+    ("TapToUnderstand", "TapToUnderstand", "Map app, no payloads", "Discovery", "indigo", True),
+    ("TapToHunt", "TapToHunt", "Autonomous exploit loop", "Attack", "red", True),
+    ("TapToScan", "TapToScan", "Exploit-first triage", "Attack", "orange", True),
+    ("TapToReport", "TapToReport", "Build from confirmed only", "Output", "green", False),
+    ("TapToMindmap", "TapToMap", "Graph assets & findings", "Output", "teal", False),
+    ("TapToUpdate", "TapToUpdate", "Fetch, index, learn", "System", "purple", False),
 ]
 
 

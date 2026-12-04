@@ -456,10 +456,21 @@ function bindTabs() {
 }
 
 function bindControls() {
-  $("#huntBtn").addEventListener("click", () => startJob("TapToHunt"));
-  $("#targetInput").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") startJob("TapToHunt");
+  $("#huntBtn").addEventListener("click", () => {
+    const target = $("#targetInput").value.trim();
+    if (!target) { toast("Target required!", true); return; }
+    startJob("TapToHunt");
   });
+
+  $("#targetInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const target = $("#targetInput").value.trim();
+      if (!target) { toast("Target required!", true); return; }
+      startJob("TapToHunt");
+    }
+  });
+
   $("#stopBtn").addEventListener("click", async () => {
     if (!state.selectedJob) return;
     try {
@@ -468,12 +479,14 @@ function bindControls() {
       refreshJobs();
     } catch (err) { toast(err.message, true); }
   });
+  
   $("#clearBtn").addEventListener("click", () => resetConsole("view cleared"));
   $("#autoScrollBtn").addEventListener("click", () => {
     state.autoScroll = !state.autoScroll;
     $("#autoScrollBtn").textContent = `autoscroll: ${state.autoScroll ? "on" : "off"}`;
     $("#autoScrollBtn").dataset.on = state.autoScroll ? "1" : "0";
   });
+  
   $("#modalClose").addEventListener("click", () => $("#modal").classList.add("hidden"));
   $("#modal").addEventListener("click", (e) => {
     if (e.target.id === "modal") $("#modal").classList.add("hidden");
