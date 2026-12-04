@@ -65,9 +65,12 @@ async function refreshOverview() {
     state.overview = data;
     state.actions = data.actions;
     state.skills = data.skills || [];
+    state.models = data.models || [];
+    state.defaultModel = data.default_model || "";
     state.connected = true;
     setConn(true);
     $("#workspaceLabel").textContent = data.workspace || "workspace";
+    renderModels();
     renderActions();
     renderTargets(data.target_tree || []);
     renderSkills(state.skills);
@@ -111,6 +114,20 @@ function renderActions() {
     box.appendChild(tiles);
     wrap.appendChild(box);
   }
+}
+
+function renderModels() {
+  const sel = $("#modelSelect");
+  if (!sel || !state.models.length) return;
+  const current = sel.value || state.defaultModel;
+  sel.innerHTML = "";
+  for (const m of state.models) {
+    const opt = document.createElement("option");
+    opt.value = m;
+    opt.textContent = m;
+    sel.appendChild(opt);
+  }
+  if (current && state.models.includes(current)) sel.value = current;
 }
 
 function renderFindingsSummary(totals) {
@@ -304,6 +321,7 @@ function renderJobs() {
   for (const j of state.jobs) {
     const row = document.createElement("div");
     row.className = "job" + (j.id === state.selectedJob ? " selected" : "");
+    if (j.model) row.title = `model: ${j.model}`;
     row.innerHTML = `
       <span class="j-status ${j.status}"></span>
       <span class="j-action">${escapeHtml(j.action)}</span>
@@ -340,7 +358,12 @@ async function startJob(actionId) {
     const job = await api("/api/jobs", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: actionId, target, auto: $("#autoToggle").checked }),
+      body: JSON.stringify({
+        action: actionId,
+        target,
+        auto: $("#autoToggle").checked,
+        model: $("#modelSelect").value,
+      }),
     });
     selectJob(job.id);
     refreshJobs();

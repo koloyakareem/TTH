@@ -35,6 +35,28 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 COMMANDS_DIR = ROOT / ".opencode" / "commands"
 OPENCODE = os.environ.get("OPENCODE_BIN") or shutil.which("opencode") or "opencode"
 
+# Model handling. The free OpenCode tiers are per-model rate limited and can
+# silently exhaust, so every job pins an explicit model and the GUI can switch.
+MODEL_CHOICES = [
+    "opencode/mimo-v2.6-flash-free",
+    "opencode/nemotron-3.5-lightning-free",
+    "opencode/hy4-flash-free",
+    "opencode/big-pickle",
+    "opencode/deepseek-v4.1-flash-free",
+    "deepseek/deepseek-v4-pro",
+    "deepseek/deepseek-flash",
+]
+DEFAULT_MODEL = os.environ.get("DASH_MODEL") or MODEL_CHOICES[0]
+# Kill a job that produces no output for this long (model stall / quota hang).
+STALL_TIMEOUT = int(os.environ.get("DASH_STALL_TIMEOUT", "300"))
+FATAL_PATTERNS = (
+    "free usage limit reached",
+    "insufficient balance",
+    "ai_apicallerror",
+    "stream error",
+    "rate limit",
+)
+
 MAX_LOG_LINES = 20000
 MAX_FILE_BYTES = 2_000_000
 ALLOWED_ROOTS = ["testing", "memory", "logs", "writeups", "skills", "references", "wordlist", "runtime"]
@@ -75,11 +97,12 @@ ACTIONS = {a["id"]: a for a in _load_actions()}
 # Job runner
 # --------------------------------------------------------------------------- #
 class Job:
-    def __init__(self, action: str, target: str, auto: bool, cmd: List[str]):
+    def __init__(self, action: str, target: str, auto: bool, cmd: List[str], model: str = ""):
         self.id = uuid.uuid4().hex[:12]
         self.action = action
         self.target = target
         self.auto = auto
+        self.model = model
         self.cmd = cmd
         self.log: List[str] = []
         self.proc: Optional[subprocess.Popen] = None
@@ -87,11 +110,17 @@ class Job:
         self.returncode: Optional[int] = None
         self.started = time.time()
         self.ended: Optional[float] = None
+        self.last_activity = time.time()
+        self.fatal = False
         self._lock = threading.Lock()
 
     def append(self, line: str) -> None:
         with self._lock:
             self.log.append(line)
+            self.last_activity = time.time()
+            low = line.lower()
+            if any(p in low for p in FATAL_PATTERNS):
+                self.fatal = True
             if len(self.log) > MAX_LOG_LINES:
                 del self.log[: len(self.log) - MAX_LOG_LINES]
 
@@ -105,6 +134,7 @@ class Job:
             "action": self.action,
             "target": self.target,
             "auto": self.auto,
+            "model": self.model,
             "status": self.status,
             "returncode": self.returncode,
             "started": self.started,
@@ -120,6 +150,7 @@ class Job:
             "action": self.action,
             "target": self.target,
             "auto": self.auto,
+            "model": self.model,
             "status": self.status,
             "returncode": self.returncode,
             "started": self.started,
@@ -149,10 +180,40 @@ def _reader(job: Job) -> None:
         job.ended = time.time()
 
 
+def _watchdog(job: Job) -> None:
+    """Fail fast when the model stalls or reports a quota/provider error.
+
+    Free OpenCode models can exhaust their quota mid-run; opencode then idles
+    with no output instead of exiting, leaving the job stuck on its last line.
+    """
+    while True:
+        time.sleep(5)
+        if job.status != "running":
+            return
+        idle = time.time() - job.last_activity
+        if job.fatal or idle > STALL_TIMEOUT:
+            if job.status != "running":
+                return
+            reason = (
+                "model/provider error (quota, balance, or stream failure)"
+                if job.fatal
+                else f"no output for {int(idle)}s (model stalled or quota exhausted)"
+            )
+            job.status = "failed"
+            job.append(f"-- job failed: {reason}; terminating --")
+            try:
+                if job.proc:
+                    os.killpg(os.getpgid(job.proc.pid), signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            return
+
+
 class StartJob(BaseModel):
     action: str
     target: str = ""
     auto: bool = True
+    model: str = ""
 
 
 def _start_job(req: StartJob) -> Job:
@@ -165,13 +226,16 @@ def _start_job(req: StartJob) -> Job:
     if ACTIONS[action]["target_required"] and not target:
         raise HTTPException(status_code=400, detail="target required for this action")
 
+    model = (req.model or "").strip() or DEFAULT_MODEL
+
     cmd = [OPENCODE, "run", "--command", action]
     if req.auto:
         cmd.append("--auto")
+    cmd.extend(["--model", model])
     if target:
         cmd.append(target)
 
-    job = Job(action, target, req.auto, cmd)
+    job = Job(action, target, req.auto, cmd, model)
     with JOBS_LOCK:
         running = sum(1 for j in JOBS.values() if j.status == "running")
         if running >= 4:
@@ -199,6 +263,7 @@ def _start_job(req: StartJob) -> Job:
 
     job.append(f"$ {' '.join(cmd)}")
     threading.Thread(target=_reader, args=(job,), daemon=True).start()
+    threading.Thread(target=_watchdog, args=(job,), daemon=True).start()
     return job
 
 
@@ -280,6 +345,8 @@ def _overview() -> dict:
     return {
         "workspace": "AI-HuntingAgent",
         "opencode": OPENCODE,
+        "models": MODEL_CHOICES,
+        "default_model": DEFAULT_MODEL,
         "actions": list(ACTIONS.values()),
         "targets": targets,
         "target_tree": tree,

@@ -71,6 +71,18 @@ button, input { font-family: inherit; }
   font-size: 13px;
 }
 .scope input[type=text]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,225,176,.12); }
+.scope select {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 8px;
+  outline: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  max-width: 240px;
+}
+.scope select:focus { border-color: var(--accent); }
 
 .toggle { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; user-select: none; white-space: nowrap; }
 .toggle input { accent-color: var(--accent); }
