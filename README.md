@@ -69,5 +69,44 @@ Start the server. It will automatically open in your default web browser.
 4.  **Review Findings:** Click the **Findings** tab on the right to view saved evidence, notes, and reports.
 5.  **Stop a Job:** Click the **STOP** button next to the Live Console to kill a running task.
 
----
 
+📂 Project Structure
+
+TTH/
+├── .opencode/                       # OpenCode AI configuration
+│   └── commands/                    # Custom AI commands (playbooks)
+│       ├── TapToRecon.md
+│       ├── TapToDork.md
+│       ├── TapToUnderstand.md
+│       ├── TapToHunt.md
+│       ├── TapToScan.md
+│       ├── TapToReport.md
+│       ├── TapToMindmap.md
+│       └── TapToUpdate.md
+├── dashboard/                       # The Web GUI (Frontend & Backend)
+│   ├── static/                      # Frontend Assets
+│   │   ├── app.js                   # Frontend logic (buttons, API calls)
+│   │   ├── index.html               # Main HTML layout
+│   │   └── style.css                # Dark-mode styling & animations
+│   ├── install.sh                   # Dependency installer
+│   ├── requirements.txt             # Python dependencies (FastAPI, Uvicorn)
+│   ├── run.sh                       # Launcher script (handles cross-platform python)
+│   ├── serve.sh                     # Background server wrapper
+│   └── server.py                    # FastAPI backend & subprocess runner
+├── memory/                          # AI Long-term Memory
+│   ├── CONTEXT_LEDGER.md            # Tracks active/completed targets
+│   ├── FALSE_POSITIVE_DB.md         # Tracks known false positives
+│   └── methodology.md               # The AI's hunting methodology
+├── skills/                          # Vulnerability Playbooks
+│   ├── sqli.md                      # SQL Injection guide
+│   └── xss.md                       # Cross-Site Scripting guide
+├── testing/                         # (Ignored by Git) Local scan results
+│   └── <target-domain>/             # Evidence, requests, and reports per target
+├── scripts/                         # Python utility scripts
+│   └── runtime_preflight.py         # Checks if tools (subfinder, etc.) are installed
+├── .gitignore                       # Excludes testing/, auth keys, and logs
+├── AGENTS.md                        # The AI's "Constitution" / Rules
+├── login.md                         # Rules for handling authenticated targets
+├── opencode.json                    # OpenCode MCP configuration (Burp, Chrome)
+├── prioritization.md                # P1-P4 Vulnerability ranking framework
+└── README.md                        # Project documentation
